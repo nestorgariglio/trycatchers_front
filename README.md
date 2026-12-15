@@ -37,3 +37,21 @@ npm run dev
 npm run lint
 npm run build
 ```
+
+## Cliente HTTP compartido
+
+Usá `apiClient` desde `@/lib/http/api-client` para llamar a la API. Las rutas se indican sin repetir el prefijo `/api`, porque ya forma parte de `NEXT_PUBLIC_API_URL`:
+
+```ts
+import { ApiError, apiClient } from "@/lib/http/api-client";
+
+try {
+  const categories = await apiClient.get<Category[]>("/categories");
+} catch (error) {
+  const message = error instanceof ApiError
+    ? error.userMessage
+    : "No pudimos conectar con el servidor. Intentá nuevamente.";
+}
+```
+
+El cliente adjunta el JWT guardado con `setAuthToken(token)` como `Authorization: Bearer ...`; `clearAuthToken()` lo elimina al cerrar sesión. También se puede pasar `token` en las opciones de una llamada. Los errores HTTP se exponen como `ApiError`, con `code`, `status`, `details` y `userMessage`.
