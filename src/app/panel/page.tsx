@@ -1,23 +1,30 @@
-export default function PanelHome() {
+import { PanelShell } from "@/components/layout/panel-shell";
+
+export default function PanelHomePage() {
   return (
-    <>
-      <div>
-        <p className="text-sm font-medium text-slate-500">Tu espacio de trabajo</p>
-        <h1 className="mt-2 text-3xl font-semibold text-slate-900">Resumen</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          La gestión de turnos y servicios va a estar disponible desde este panel.
-        </p>
-      </div>
-      <section className="mt-8 flex flex-wrap items-center gap-4 rounded-lg border border-slate-200 bg-white p-6" aria-label="Panel inicial">
-        <div className="grid size-10 place-items-center rounded-md bg-slate-100 text-slate-700" aria-hidden="true">✦</div>
-        <div className="min-w-48 flex-1">
-          <h2 className="text-sm font-semibold text-slate-900">Todo listo para empezar</h2>
-          <p className="mt-1 text-sm leading-6 text-slate-600">
-            Esta es la base del área de gestión. Los módulos del equipo se van a integrar acá.
+    <PanelShell>
+      <section className="space-y-6">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary">Resumen</p>
+          <h1 className="mt-1 font-headline text-2xl font-bold tracking-tight text-on-surface sm:text-3xl">
+            Panel operativo
+          </h1>
+          <p className="mt-1 text-sm text-on-surface-muted">
+            Desde acá vas a gestionar la agenda diaria, el catálogo de servicios y los reportes del
+            negocio.
           </p>
         </div>
-        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">Próximamente</span>
+
+        <div className="rounded-xl border border-outline bg-surface-card p-6 sm:p-8">
+          <h2 className="font-headline text-lg font-semibold text-on-surface">
+            Sesión operativa habilitada
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-on-surface-muted">
+            Tu acceso como personal de TryCatchers está activo. A medida que se incorporen las vistas
+            de agenda, catálogo y reportes, van a aparecer en la barra lateral según tu rol.
+          </p>
+        </div>
       </section>
-    </>
+    </PanelShell>
   );
 }
