@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 
 export default function PublicLayout({ children }: LayoutProps<"/">) {
   return (
@@ -9,7 +10,10 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
         </Link>
         <nav className="flex items-center gap-5 text-sm" aria-label="Navegación principal">
           <Link className="text-slate-600 hover:text-slate-900" href="/">Inicio</Link>
-          <Link className="rounded-md border border-slate-300 px-3 py-2 text-slate-700 hover:bg-slate-50" href="/panel">Acceso al panel</Link>
+          <Link className="text-slate-600 hover:text-slate-900" href="/mis-turnos">Mis turnos</Link>
+          <Link className="rounded-md border border-slate-300 px-3 py-2 text-slate-700 hover:bg-slate-50" href="/login">Ingresar</Link>
+          <Link className="rounded-md bg-slate-900 px-3 py-2 text-white hover:bg-slate-700" href="/registro">Crear cuenta</Link>
+          <SignOutButton />
         </nav>
       </header>
       <div className="flex-1">{children}</div>

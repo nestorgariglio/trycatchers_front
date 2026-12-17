@@ -14,7 +14,7 @@ const statusMessages: Record<number, string> = {
 
 const codeMessages: Record<string, string> = {
   INVALID_CREDENTIALS: "El correo o la contraseña son incorrectos.",
-  ACCOUNT_DISABLED: "La cuenta está deshabilitada. Contactá al administrador.",
+  ACCOUNT_DISABLED: "Tu cuenta está desactivada. Contactá al administrador para recibir ayuda.",
   EMAIL_ALREADY_EXISTS: "Ya existe una cuenta registrada con ese correo.",
   VALIDATION_ERROR: "Revisá los datos ingresados e intentá nuevamente.",
   APPOINTMENT_OVERLAP:
