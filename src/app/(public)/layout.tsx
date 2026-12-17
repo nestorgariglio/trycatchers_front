@@ -1,19 +1,34 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { PublicHeader } from "@/components/layout/public-header";
+import { BrandMark } from "@/components/ui/brand-mark";
+
+function PublicHeaderFallback() {
+  return (
+    <header className="sticky top-0 z-30 border-b border-outline bg-surface-card">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <BrandMark href="/" size="md" />
+        <div className="h-9 w-36 rounded-lg bg-surface-subtle" aria-hidden="true" />
+      </div>
+    </header>
+  );
+}
 
 export default function PublicLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="flex h-16 items-center justify-between border-b border-slate-200 px-6 md:px-12">
-        <Link className="font-semibold text-slate-900" href="/" aria-label="TryCatchers, inicio">
-          TryCatchers
-        </Link>
-        <nav className="flex items-center gap-5 text-sm" aria-label="Navegación principal">
-          <Link className="text-slate-600 hover:text-slate-900" href="/">Inicio</Link>
-          <Link className="rounded-md border border-slate-300 px-3 py-2 text-slate-700 hover:bg-slate-50" href="/panel">Acceso al panel</Link>
-        </nav>
-      </header>
+    <div className="flex min-h-screen flex-col bg-surface">
+      <Suspense fallback={<PublicHeaderFallback />}>
+        <PublicHeader />
+      </Suspense>
       <div className="flex-1">{children}</div>
-      <footer className="border-t border-slate-200 px-6 py-5 text-center text-sm text-slate-500">Turnos simples, atención cercana.</footer>
+      <footer className="border-t border-outline bg-surface-card px-4 py-6 text-sm text-on-surface-muted sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 sm:flex-row">
+          <p>TryCatchers · Turnos simples, atención cercana.</p>
+          <Link href="/panel" className="font-medium transition-colors hover:text-on-surface">
+            Acceso al panel
+          </Link>
+        </div>
+      </footer>
     </div>
   );
 }
