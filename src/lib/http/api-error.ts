@@ -13,13 +13,41 @@ const statusMessages: Record<number, string> = {
 };
 
 const codeMessages: Record<string, string> = {
-  INVALID_CREDENTIALS: "El correo o la contraseña son incorrectos.",
-  ACCOUNT_DISABLED: "La cuenta está deshabilitada. Contactá al administrador.",
-  EMAIL_ALREADY_EXISTS: "Ya existe una cuenta registrada con ese correo.",
+  INVALID_CREDENTIALS: "El correo electrónico o la contraseña no son correctos.",
+  ACCOUNT_DISABLED: "Tu cuenta está deshabilitada. Contactá al administrador.",
+  EMAIL_ALREADY_EXISTS: "Ya existe una cuenta registrada con ese correo electrónico.",
   VALIDATION_ERROR: "Revisá los datos ingresados e intentá nuevamente.",
+  UNAUTHORIZED: "Necesitás iniciar sesión para continuar.",
+  FORBIDDEN: "No tenés permiso para acceder a esta sección.",
+  NOT_FOUND: "No encontramos el recurso solicitado.",
+  PROFESSIONAL_NOT_FOUND: "No encontramos el profesional indicado.",
+  DATABASE_UNAVAILABLE: "El servicio no está disponible temporalmente. Intentá más tarde.",
   APPOINTMENT_OVERLAP:
     "Ese horario ya no está disponible. Elegí otro horario e intentá nuevamente.",
 };
+
+export function extractValidationErrors(details: unknown): Record<string, string[]> {
+  if (!details || typeof details !== "object" || !("errors" in details)) {
+    return {};
+  }
+
+  const rawErrors = (details as { errors?: unknown }).errors;
+  if (!rawErrors || typeof rawErrors !== "object") {
+    return {};
+  }
+
+  const parsed: Record<string, string[]> = {};
+  for (const [key, value] of Object.entries(rawErrors)) {
+    if (Array.isArray(value)) {
+      const messages = value.filter((item): item is string => typeof item === "string");
+      if (messages.length > 0) {
+        parsed[key] = messages;
+      }
+    }
+  }
+
+  return parsed;
+}
 
 export class ApiError extends Error {
   readonly code: string;

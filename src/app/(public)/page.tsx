@@ -1,23 +1,39 @@
-export default function Home() {
+import { HomeRoleAction } from "@/components/layout/home-role-action";
+
+export default function HomePage() {
   return (
-    <main className="mx-auto max-w-5xl px-6 py-12 md:px-12">
-      <section className="rounded-xl bg-slate-50 p-8 md:p-14" aria-labelledby="welcome-title">
-        <p className="text-sm font-medium text-slate-500">Portal de turnos</p>
-        <h1 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-slate-900 md:text-5xl" id="welcome-title">
-          Bienvenidos a una mejor gestión de turnos
-        </h1>
-        <p className="mt-5 max-w-xl leading-7 text-slate-600">
-          Encontrá el servicio que necesitás y organizá tu próxima visita en un solo lugar.
+    <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <section className="rounded-xl border border-outline bg-surface-card p-6 sm:p-10">
+        <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+          Portal de turnos
         </p>
-        <a className="mt-7 inline-flex rounded-md bg-slate-900 px-4 py-3 text-sm font-medium text-white hover:bg-slate-700" href="#servicios">
-          Conocer los servicios <span className="ml-2" aria-hidden="true">→</span>
-        </a>
+        <h1 className="mt-3 max-w-2xl font-headline text-3xl font-bold tracking-tight text-on-surface sm:text-4xl">
+          Reservá tu próximo turno en pocos pasos
+        </h1>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-on-surface-muted">
+          Consultá nuestros servicios, elegí el horario que mejor te quede y gestioná tus reservas
+          desde cualquier dispositivo.
+        </p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a
+            href="#servicios"
+            className="inline-flex h-11 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+          >
+            Ver servicios disponibles
+          </a>
+          <HomeRoleAction />
+        </div>
       </section>
-      <section className="mx-auto max-w-2xl px-4 py-16 text-center" id="servicios">
-        <p className="text-sm font-medium text-slate-500">TryCatchers</p>
-        <h2 className="mt-3 text-2xl font-semibold text-slate-900">Una mejor forma de organizar tus turnos.</h2>
-        <p className="mt-3 leading-7 text-slate-600">
-          Pronto vas a poder explorar servicios, profesionales y horarios disponibles desde acá.
+
+      <section
+        id="servicios"
+        className="mt-10 rounded-xl border border-dashed border-outline-strong bg-surface-card/70 px-6 py-12 text-center"
+      >
+        <h2 className="font-headline text-xl font-bold text-on-surface">
+          Catálogo de servicios
+        </h2>
+        <p className="mt-2 text-sm text-on-surface-muted">
+          Acá vas a poder explorar los servicios y horarios disponibles para reservar online.
         </p>
       </section>
     </main>

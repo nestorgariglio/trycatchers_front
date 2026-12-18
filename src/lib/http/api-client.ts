@@ -4,11 +4,19 @@ const TOKEN_STORAGE_KEY = "trycatchers.authToken";
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
 
 export type ApiRequestOptions = Omit<RequestInit, "body"> & {
-  /** Pass a token explicitly when it is not stored in this browser. */
   token?: string | null;
-  /** JSON value to send as the request body. */
   body?: BodyInit | Record<string, unknown> | unknown[] | null;
 };
+
+export function getAuthToken(): string | null {
+  if (typeof window === "undefined") return null;
+
+  try {
+    return window.localStorage.getItem(TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
 
 export function setAuthToken(token: string): void {
   if (typeof window !== "undefined") {
@@ -27,16 +35,6 @@ export function clearAuthToken(): void {
     } catch {
       // Ignore unavailable browser storage.
     }
-  }
-}
-
-function getStoredAuthToken(): string | null {
-  if (typeof window === "undefined") return null;
-
-  try {
-    return window.localStorage.getItem(TOKEN_STORAGE_KEY);
-  } catch {
-    return null;
   }
 }
 
@@ -65,7 +63,6 @@ async function parseError(response: Response): Promise<ApiError> {
   return new ApiError({ ...payload, status: response.status });
 }
 
-/** Shared fetch wrapper for the API contract used by the app. */
 export async function apiRequest<T>(
   path: string,
   { token, headers: requestHeaders, body, ...init }: ApiRequestOptions = {},
@@ -83,7 +80,7 @@ export async function apiRequest<T>(
     headers.set("Content-Type", "application/json");
   }
 
-  const authToken = token === undefined ? getStoredAuthToken() : token;
+  const authToken = token === undefined ? getAuthToken() : token;
   if (authToken) headers.set("Authorization", `Bearer ${authToken}`);
 
   const response = await fetch(url, {
